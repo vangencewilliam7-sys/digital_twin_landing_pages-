@@ -1,223 +1,226 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { Zap, ShieldCheck } from 'lucide-react';
 import { 
-  TrendingUp, 
-  Users, 
-  CreditCard, 
-  FileText, 
-  MessageSquare, 
-  Activity 
-} from 'lucide-react';
+  BrainIcon, 
+  GearIcon, 
+  PersonaIcon, 
+  ChatIcon, 
+  WarningIcon 
+} from './ui/SparkleIcons';
 
-const GapSlice = ({ icon: Icon, title, description, badge, isActive, onHover, bgImage }) => {
+const gaps = [
+  {
+    icon: WarningIcon,
+    title: "Operational Scaling",
+    problem: <>Conventional firms are trapped in a <strong>linear death spiral</strong>. Every new client demands a 1:1 sacrifice of human hours, effectively capping your growth at the limit of your team’s exhaustion.</>,
+    solution: <>The Expert Twin shatters the ceiling of manual effort. By digitizing institutional intelligence, it acts as a <strong>Force Multiplier</strong>—allowing you to scale infinitely while your competitors remain anchored to the clock.</>,
+    color: "#8b5cf6",
+    bgColor: "#f5f3ff"
+  },
+  {
+    icon: BrainIcon,
+    title: "Intelligence Retention",
+    problem: <>Elite knowledge is often locked in <strong>human silos</strong>. When top talent departs, they take years of institutional intuition with them, leaving your firm hollowed out and vulnerable.</>,
+    solution: <>The Twin acts as a <strong>Deterministic Vault</strong>. It captures the nuance of expert judgment into a permanent, scalable asset that remains with the firm regardless of personnel shifts.</>,
+    color: "#2563eb",
+    bgColor: "#eff6ff"
+  },
+  {
+    icon: GearIcon,
+    title: "Judgment Optimization",
+    problem: <>High-precision experts are often <strong>buried in administrative noise</strong>. Spending 80% of their time on repetitive clarification instead of the high-leverage 1% of creative strategy.</>,
+    solution: <>Logic-bound systems handle the <strong>cognitive heavy lifting</strong>. Your Twin manages the baseline complexity, escalating only the most nuanced edge cases to your human team.</>,
+    color: "#10b981",
+    bgColor: "#ecfdf5"
+  },
+  {
+    icon: PersonaIcon,
+    title: "Authority Synthesis",
+    problem: <>The pressure to maintain <strong>market relevance</strong> through manual content creation is a losing game. It leads to shallow output and terminal expert burnout.</>,
+    solution: <>A single injection of expertise becomes <strong>Infinite Value</strong>. Your Twin synthesizes your core logic into hundreds of high-fidelity touchpoints without you ever lifting a pen.</>,
+    color: "#f59e0b",
+    bgColor: "#fffbeb"
+  },
+  {
+    icon: ChatIcon,
+    title: "Expert Latency",
+    problem: <>In a high-velocity market, <strong>speed is authority</strong>. Bottlenecks in expert feedback stall client progress and burn your high-precision reputation in real-time.</>,
+    solution: <>Instant, <strong>Zero-Latency Response</strong>. Your Twin provides high-fidelity logic 24/7, involving you only for the final 1% of high-liability approval.</>,
+    color: "#ef4444",
+    bgColor: "#fef2f2"
+  }
+];
+
+const StackCard = ({ gap, index, total, progress }) => {
+  const start = index / total;
+  
+  const scale = useTransform(progress, [start, (index + 1) / total], [1, 0.95]);
+
   return (
-    <motion.div
-      onMouseEnter={onHover}
-      style={{
-        flex: isActive ? 4 : 1,
-        minWidth: '0',
-        height: '600px',
-        position: 'relative',
-        cursor: 'pointer',
-        overflow: 'hidden',
-        borderRadius: '20px',
-        transition: 'flex 0.6s cubic-bezier(0.22, 1, 0.36, 1)',
-        background: isActive ? 'var(--surface-color)' : 'var(--surface-lighter)',
-        border: '1px solid var(--border-color)',
-        boxShadow: isActive ? '0 20px 40px rgba(0,0,0,0.05)' : 'none'
-      }}
-    >
-      {/* Background Image with Overlay */}
-      <div style={{
-        position: 'absolute',
-        top: 0,
-        left: 0,
-        width: '100%',
-        height: '100%',
-        backgroundImage: `url(${bgImage})`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        opacity: isActive ? 0.15 : 0.05,
-        transition: 'opacity 0.6s ease',
-        zIndex: 0
-      }} />
-
-      {/* Background Subtle Gradient */}
-      <div style={{
-        position: 'absolute',
-        top: 0,
-        left: 0,
-        width: '100%',
-        height: '100%',
-        background: isActive ? 'linear-gradient(180deg, rgba(37, 99, 235, 0.03) 0%, transparent 100%)' : 'none',
-        zIndex: 1
-      }} />
-
-      <div style={{
-        padding: '2.5rem',
-        height: '100%',
-        display: 'flex',
-        flexDirection: 'column',
-        position: 'relative',
-        zIndex: 1
-      }}>
-        {/* Icon & Badge Area */}
+    <div style={{ 
+      height: '100vh', 
+      display: 'flex', 
+      alignItems: 'center', 
+      justifyContent: 'center', 
+      position: 'sticky', 
+      top: 0,
+      zIndex: index + 1
+    }}>
+      <motion.div
+        style={{
+          width: '95%',
+          maxWidth: '900px',
+          height: '500px',
+          background: 'white',
+          borderRadius: '32px',
+          boxShadow: '0 25px 60px rgba(0,0,0,0.12)',
+          position: 'relative',
+          overflow: 'hidden',
+          scale,
+          border: '1px solid rgba(0,0,0,0.05)'
+        }}
+      >
+        {/* Top-Right Circle Accent */}
         <div style={{ 
-          display: 'flex', 
-          justifyContent: 'space-between', 
-          alignItems: 'flex-start',
-          marginBottom: '2rem'
+          width: '100px', 
+          height: '100px', 
+          background: gap.color, 
+          borderRadius: '50%', 
+          position: 'absolute', 
+          right: '-25px', 
+          top: '-35px',
+          display: 'flex',
+          alignItems: 'flex-end',
+          justifyContent: 'flex-start',
+          padding: '1.5rem',
+          zIndex: 3
         }}>
-          <div style={{ 
-            width: '48px', 
-            height: '48px', 
-            background: 'rgba(255,255,255,0.8)', 
-            borderRadius: '12px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            color: isActive ? 'var(--accent-color)' : 'var(--text-secondary)',
-            boxShadow: '0 4px 12px rgba(0,0,0,0.05)',
-            transition: 'all 0.3s'
-          }}>
-            <Icon size={24} />
+          <p style={{ color: 'white', fontSize: '1.25rem', fontWeight: 800, margin: 0 }}>0{index + 1}</p>
+        </div>
+
+        <div style={{ 
+          display: 'grid', 
+          gridTemplateColumns: '1.4fr 0.6fr', 
+          height: '100%',
+          position: 'relative',
+          zIndex: 2
+        }}>
+          {/* Left Content - Top Aligned to prevent shifting */}
+          <div style={{ padding: '3.5rem', display: 'flex', flexDirection: 'column', justifyContent: 'flex-start' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '2.5rem' }}>
+              <div style={{ 
+                width: '48px', 
+                height: '48px', 
+                background: `${gap.color}15`, 
+                color: gap.color, 
+                borderRadius: '14px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0
+              }}>
+                {React.createElement(gap.icon, { size: 26 })}
+              </div>
+              <h3 style={{ fontSize: 'var(--text-2xl)', fontWeight: 800, margin: 0, color: '#0f172a', letterSpacing: '-0.02em' }}>{gap.title}</h3>
+            </div>
+
+            {/* Fixed height or consistent margins for content blocks */}
+            <div style={{ minHeight: '120px', marginBottom: '1.5rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.75rem' }}>
+                <Zap size={14} color="#ef4444" fill="#ef4444" />
+                <span style={{ fontSize: 'var(--text-xs)', fontWeight: 900, color: '#ef4444', textTransform: 'uppercase', letterSpacing: '0.15em' }}>The Bottleneck</span>
+              </div>
+              <p style={{ color: '#475569', fontSize: 'var(--text-base)', lineHeight: 1.6, margin: 0 }}>
+                {gap.problem}
+              </p>
+            </div>
+
+            <div style={{ borderTop: '1px solid rgba(15, 23, 42, 0.08)', paddingTop: '2.25rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.75rem' }}>
+                <ShieldCheck size={14} color="var(--accent-color)" fill="var(--accent-color)" opacity={0.2} />
+                <span style={{ fontSize: 'var(--text-xs)', fontWeight: 900, color: 'var(--accent-color)', textTransform: 'uppercase', letterSpacing: '0.15em' }}>Expert Resolution</span>
+              </div>
+              <p style={{ color: '#0f172a', fontSize: 'var(--text-base)', lineHeight: 1.6, fontWeight: 500, margin: 0 }}>
+                {gap.solution}
+              </p>
+            </div>
           </div>
-          
-          {isActive && (
-            <motion.div 
-              initial={{ opacity: 0, x: 10 }}
-              animate={{ opacity: 1, x: 0 }}
-              style={{ 
-                padding: '0.4rem 0.8rem', 
-                background: 'rgba(37, 99, 235, 0.1)', 
-                color: 'var(--accent-color)',
-                borderRadius: '6px',
-                fontSize: '0.75rem',
-                fontWeight: 700,
-                letterSpacing: '0.05em'
-              }}
-            >
-              FRICTION: {badge}
-            </motion.div>
-          )}
-        </div>
 
-        {/* Content Area */}
-        <div style={{ marginTop: 'auto' }}>
-          <motion.h3 
-            animate={{ 
-              rotate: isActive ? 0 : -90,
-              y: isActive ? 0 : -50,
-              originX: 0
-            }}
-            style={{ 
-              fontSize: isActive ? '1.8rem' : '1.25rem', 
-              color: 'var(--text-primary)',
-              whiteSpace: 'nowrap',
-              marginBottom: isActive ? '1rem' : '0'
-            }}
-          >
-            {title}
-          </motion.h3>
-
-          {isActive && (
-            <motion.p
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              style={{ 
-                color: 'var(--text-secondary)', 
-                fontSize: '1.05rem', 
-                lineHeight: 1.6,
-                maxWidth: '400px'
-              }}
-            >
-              {description}
-            </motion.p>
-          )}
+          {/* Right Visual Area */}
+          <div style={{ 
+            background: gap.bgColor, 
+            display: 'flex', 
+            alignItems: 'center', 
+            justifyContent: 'center',
+            position: 'relative',
+            overflow: 'hidden'
+          }}>
+            {/* Card Visual - Bespoke generated image for each card */}
+            {(() => {
+              const cardImages = [
+                '/assets/gap_card_1_scaling.png',
+                '/assets/gap_card_2_retention.png',
+                '/assets/judgment_optimization_visual.png',
+                '/assets/gap_card_4_synthesis.png',
+                '/assets/gap_card_5_latency.png'
+              ];
+              return (
+                <div style={{ 
+                  position: 'absolute', 
+                  inset: 0,
+                  zIndex: 1,
+                  overflow: 'hidden'
+                }}>
+                  <img 
+                    src={cardImages[index]} 
+                    alt={gap.title} 
+                    style={{ width: '100%', height: '100%', objectFit: 'cover' }} 
+                  />
+                </div>
+              );
+            })()}
+          </div>
         </div>
-      </div>
-    </motion.div>
+      </motion.div>
+    </div>
   );
 };
 
 const TheGapGrid = () => {
-  const [activeIdx, setActiveIdx] = useState(0);
-
-  const gaps = [
-    {
-      icon: TrendingUp,
-      title: "Operational Scaling",
-      badge: "MANAGEMENT",
-      bgImage: "/assets/gap1.png",
-      description: "Traditional firms hit a ceiling where each new client increases manual workload 1:1. The Expert Twin breaks this tether, allowing you to scale without increasing your hours."
-    },
-    {
-      icon: Users,
-      title: "Engagement Churn",
-      badge: "RETENTION",
-      bgImage: "/assets/gap2.png",
-      description: "Invisible churn happens when students or clients feel disconnected. Proactive engagement tracking ensures no one falls through the cracks, even when you're offline."
-    },
-    {
-      icon: CreditCard,
-      title: "Revenue Leakage",
-      badge: "OPERATIONS",
-      bgImage: "/assets/gap3.png",
-      description: "Manual invoicing and billing follow-ups are a hidden drain on high-level talent. Automated, logic-driven systems handle the awkward operations of expertise."
-    },
-    {
-      icon: FileText,
-      title: "Content Burnout",
-      badge: "CREATION",
-      bgImage: "/assets/gap4.png",
-      description: "Constant content creation is a treadmill. Leveraging existing tactical knowledge through a deterministic hub allows for infinite value delivery from a single injection."
-    },
-    {
-      icon: MessageSquare,
-      title: "Support Latency",
-      badge: "LATENCY",
-      bgImage: "/assets/gap5.png",
-      description: "The support bottleneck stalls productivity. Your Twin handles repetitive, high-precision queries instantly, only involving you for nuanced, high-stakes decisions."
-    },
-    {
-      icon: Activity,
-      title: "Data Noise",
-      badge: "CLARITY",
-      bgImage: "/assets/gap6.png",
-      description: "Raw data is meaningless without context. Meaningful progress tracking filtering allows you to see the true impact of your expertise across thousands of clients at once."
-    }
-  ];
+  const containerRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start start", "end end"]
+  });
 
   return (
-    <section className="section-padding" style={{ background: '#fcfcfd' }}>
-      <div className="container">
-        <div style={{ textAlign: 'center', marginBottom: '5rem' }}>
-          <h2 style={{ fontSize: '3rem', marginBottom: '1.5rem' }} className="gradient-text">
-            Identifying The [Gap] in Native Expertise
+    <section ref={containerRef} style={{ background: 'var(--bg-color)', position: 'relative' }}>
+      <div className="container" style={{ paddingTop: '6rem', paddingBottom: '0' }}>
+        <div style={{ maxWidth: '850px' }}>
+          <h2 className="gradient-text" style={{ fontSize: 'var(--text-6xl)', marginBottom: '1.5rem', fontFamily: 'var(--font-heading)', fontWeight: 900, letterSpacing: '-0.03em' }}>
+            The Expert [Stack]
           </h2>
-          <p style={{ color: 'var(--text-secondary)', maxWidth: '700px', margin: '0 auto', fontSize: '1.1rem' }}>
-            Hover over each friction point to see how standard professional workflows fail under pressure—and how the Expert Twin bridges the divide.
+          <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-xl)', lineHeight: 1.5, fontWeight: 400 }}>
+            Architectural logic that decouples output from effort. 
+            Explore the protocols that shatter the linear growth ceiling.
           </p>
         </div>
-
-        <div style={{ 
-          display: 'flex', 
-          gap: '1rem', 
-          height: '600px',
-          width: '100%',
-          padding: '1rem'
-        }}>
-          {gaps.map((gap, i) => (
-            <GapSlice 
-              key={i} 
-              {...gap} 
-              isActive={activeIdx === i} 
-              onHover={() => setActiveIdx(i)} 
-            />
-          ))}
-        </div>
       </div>
+
+      <div style={{ position: 'relative' }}>
+        {gaps.map((gap, i) => (
+          <StackCard 
+            key={i} 
+            gap={gap} 
+            index={i} 
+            total={gaps.length} 
+            progress={scrollYProgress} 
+          />
+        ))}
+      </div>
+
+      <div style={{ height: '10vh' }} />
     </section>
   );
 };

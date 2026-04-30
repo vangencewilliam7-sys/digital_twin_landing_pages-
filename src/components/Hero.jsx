@@ -1,24 +1,27 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, ShieldCheck, ChevronRight } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
+import { ArrowRight, ShieldCheck, Cpu, Sparkles } from 'lucide-react';
 
 const Hooklines = [
   {
-    title: "Scale Your Influence, Not Your Liability.",
+    title: <>Scale Your Influence, <br/><span className="gradient-text">Not Your Liability.</span></>,
     sub: "Deploy a digital twin that mirrors your judgment, not just your voice. Infinite scale without risking the reputation you spent years building."
   },
   {
-    title: "Infinite Expertise. Zero Reputation Risk.",
+    title: <>Infinite Expertise. <br/><span className="gradient-text">Zero Reputation Risk.</span></>,
     sub: "The first deterministic platform for professionals who refuse to leave their credibility to chance or unverified AI behavior."
   },
   {
-    title: "Your Professional Judgment, Autonomously Deployed.",
+    title: <>Your Professional Judgment, <br/><span className="gradient-text">Autonomously Deployed.</span></>,
     sub: "A high-fidelity parallel of your expertise, built on a deterministic skeleton that executes only what you authorize."
   }
 ];
 
 const Hero = () => {
   const [index, setIndex] = useState(0);
+  const containerRef = useRef(null);
+  const { scrollY } = useScroll();
+  const y1 = useTransform(scrollY, [0, 500], [0, 200]);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -28,78 +31,160 @@ const Hero = () => {
   }, []);
 
   return (
-    <section className="section-padding" style={{ minHeight: '85vh', display: 'flex', alignItems: 'center', position: 'relative' }}>
-      <div className="container">
-        <div style={{ maxWidth: '900px' }}>
-          <motion.div 
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            style={{ 
-              display: 'inline-flex', 
-              alignItems: 'center', 
-              gap: '0.5rem', 
-              padding: '0.5rem 1rem', 
-              borderRadius: '30px', 
-              background: 'rgba(59, 130, 246, 0.1)', 
-              border: '1px solid rgba(59, 130, 246, 0.2)',
-              color: 'var(--accent-color)',
-              fontSize: '0.85rem',
-              fontWeight: 600,
-              textTransform: 'uppercase',
-              letterSpacing: '0.05em',
-              marginBottom: '2rem'
-            }}>
-            <ShieldCheck size={16} />
-            <span>Built for High-Liability Professionals</span>
-          </motion.div>
+    <section ref={containerRef} className="section-padding" style={{ minHeight: '90vh', display: 'flex', alignItems: 'center', position: 'relative', overflow: 'hidden', paddingTop: '160px' }}>
 
-          <div style={{ minHeight: '300px' }}>
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -20 }}
-                transition={{ duration: 0.5 }}
-              >
-                <h1 className="gradient-text" style={{ fontSize: 'clamp(2.5rem, 8vw, 4.5rem)', lineHeight: 1.1, marginBottom: '1.5rem' }}>
-                  {Hooklines[index].title}
-                </h1>
-                <p style={{ fontSize: '1.3rem', color: 'var(--text-secondary)', marginBottom: '3rem', maxWidth: '650px', lineHeight: 1.6 }}>
-                  {Hooklines[index].sub}
-                </p>
-              </motion.div>
-            </AnimatePresence>
-          </div>
-
-          <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}>
-            <button className="btn btn-primary" style={{ padding: '1rem 2rem', fontSize: '1.1rem' }}>
-              Clone Your Expertise
-              <ArrowRight size={20} />
-            </button>
-            <button className="btn btn-outline" style={{ padding: '1rem 2rem', fontSize: '1.1rem' }}>
-              View Safety Framework
-            </button>
-          </div>
-        </div>
-      </div>
-      
-      {/* Background Architectural Grid Lines */}
+      {/* Dynamic Animated Background */}
       <div style={{
         position: 'absolute',
         top: 0,
+        left: 0,
         right: 0,
-        width: '50%',
-        height: '100%',
-        background: 'linear-gradient(90deg, transparent 0%, rgba(37, 99, 235, 0.03) 100%)',
-        opacity: 1,
+        bottom: 0,
         zIndex: -1,
-        pointerEvents: 'none',
-        maskImage: 'radial-gradient(circle at center, black, transparent 80%)'
+        overflow: 'hidden'
       }}>
-        {/* Simple schematic grid lines */}
-        <div style={{ width: '100%', height: '100%', backgroundImage: 'radial-gradient(rgba(15, 23, 42, 0.05) 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
+        <motion.div
+          style={{ y: y1 }}
+          className="neural-lattice"
+        />
+        <div style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          background: 'radial-gradient(circle at 50% 50%, transparent 0%, var(--bg-color) 80%)'
+        }} />
       </div>
+
+      <div className="container">
+        <div className="hero-grid" style={{ 
+          display: 'grid', 
+          gridTemplateColumns: '1fr 1fr', 
+          gap: '4rem', 
+          alignItems: 'center',
+          maxWidth: '1200px',
+          margin: '0 auto'
+        }}>
+          
+          {/* Left Column — Text */}
+          <div style={{ textAlign: 'left' }}>
+            <div style={{ minHeight: '350px', position: 'relative', marginBottom: '2rem' }}>
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 20, filter: 'blur(10px)' }}
+                  animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                  exit={{ opacity: 0, y: -20, filter: 'blur(10px)' }}
+                  transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                  style={{ position: 'absolute', top: 0, left: 0, width: '100%' }}
+                >
+                  <h1 style={{ 
+                    fontSize: 'clamp(2.5rem, 4vw, 4.5rem)', 
+                    lineHeight: 1.08, 
+                    marginBottom: '1.5rem',
+                    color: 'var(--text-primary)'
+                  }}>
+                    {Hooklines[index].title}
+                  </h1>
+                  <p style={{ 
+                    fontSize: 'var(--text-lg)', 
+                    color: 'var(--text-secondary)', 
+                    lineHeight: 1.6,
+                    fontWeight: 400,
+                    maxWidth: '540px'
+                  }}>
+                    {Hooklines[index].sub}
+                  </p>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4, duration: 0.8 }}
+              style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}
+            >
+              <button className="btn btn-primary" style={{ padding: '1rem 2rem', fontSize: '1rem', width: 'auto' }}>
+                Clone Your Expertise
+                <ArrowRight size={18} />
+              </button>
+              <button className="btn btn-outline" style={{ padding: '1rem 2rem', fontSize: '1rem', width: 'auto' }}>
+                View Safety Framework
+              </button>
+            </motion.div>
+          </div>
+
+          {/* Right Column — Video */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.3, duration: 1, ease: [0.22, 1, 0.36, 1] }}
+            style={{
+              position: 'relative',
+              borderRadius: '24px',
+              overflow: 'hidden',
+              boxShadow: '0 30px 60px rgba(15, 23, 42, 0.15), 0 0 0 1px rgba(15, 23, 42, 0.08)',
+              aspectRatio: '16/10'
+            }}
+          >
+            <video
+              autoPlay
+              loop
+              muted
+              playsInline
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                display: 'block'
+              }}
+            >
+              <source src="/assets/hero_video.mp4" type="video/mp4" />
+            </video>
+            {/* Subtle gradient overlay at the bottom */}
+            <div style={{
+              position: 'absolute',
+              bottom: 0,
+              left: 0,
+              right: 0,
+              height: '80px',
+              background: 'linear-gradient(to top, rgba(15, 23, 42, 0.2), transparent)',
+              pointerEvents: 'none'
+            }} />
+          </motion.div>
+        </div>
+      </div>
+
+      <style>{`
+        .neural-lattice {
+          width: 100%;
+          height: 120%;
+          background-image: 
+            radial-gradient(circle at 2px 2px, rgba(139, 92, 246, 0.15) 1px, transparent 0);
+          background-size: 60px 60px;
+          position: absolute;
+          top: -10%;
+          left: 0;
+        }
+        
+        .neural-lattice::after {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background: linear-gradient(to bottom, var(--bg-color), transparent 20%, transparent 80%, var(--bg-color));
+        }
+
+        @media (max-width: 768px) {
+          .hero-grid {
+            grid-template-columns: 1fr !important;
+          }
+        }
+      `}</style>
     </section>
   );
 };
